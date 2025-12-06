@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cancer Detection App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="brand">Cancer Detection</h1>
+      <nav>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a> |
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>Welcome</h2>
+      <p>Use server-side prediction by uploading a trained Keras (.h5) model (doctors/admin), and patients can upload images for analysis.</p>
+      <ul>
+        <li>Multilingual voice notifications using gTTS</li>
+        <li>WhatsApp notifications via Twilio</li>
+        <li>Hospital API integration to create appointments</li>
+        <li>Admin dashboard for doctors</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

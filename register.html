@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><title>Register</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>
+  <div class="auth">
+    <h2>Register</h2>
+    <form method="post">
+      <input name="username" placeholder="username" required><br/>
+      <input name="email" placeholder="email" type="email" required><br/>
+      <input name="password" placeholder="password" type="password" required><br/>
+      <input name="phone" placeholder="phone (include country code)"><br/>
+      <input type="submit" value="Register" class="btn primary">
+    </form>
+  </div>
+</body></html>
